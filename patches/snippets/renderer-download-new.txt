@@ -1,0 +1,1 @@
+onDownload:inputUrl=>{const queued=this.#queuedFor(inputUrl);if(void 0===queued)return;const{url,pageId}=queued;queued.awaitingLink=!0,window.api.shell.openUrlInApp((0,nexusUrls_1.nexusFilePageUrl)(pageId,url.modId,url.fileId))}

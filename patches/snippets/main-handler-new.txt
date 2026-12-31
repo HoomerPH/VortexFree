@@ -1,0 +1,1 @@
+I.on(`shell:openUrl`,(e,t)=>{ki(t)}),I.on(`shell:openUrlInApp`,(e,t,n)=>{__vortexOpenFreeDownloadPage(e.sender,t,n)}),

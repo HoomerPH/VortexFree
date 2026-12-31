@@ -1,0 +1,1 @@
+try{await(0,util_2.nexusGamesProm)();const fileInfoList=await nexus.modFilesByUid(FILE_QUERY,[(0,UIDs_1.makeFileUID)({fileId:url.fileId.toString(),gameId:url.gameId})]);fileInfoList.length>0?setFileInfo(fileInfoList[0]):setFileInfo(makeUnknown(t,url))}catch(err){

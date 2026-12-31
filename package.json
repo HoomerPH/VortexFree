@@ -1,0 +1,13 @@
+{
+  "name": "vortexfree",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vortex 2.12.0 build that opens the Nexus free-tier download page in an in-app window instead of the external browser",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "node scripts/build.cjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.3.4"
+  }
+}

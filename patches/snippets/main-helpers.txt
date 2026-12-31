@@ -1,0 +1,29 @@
+let __vortexFreeWin=null;
+function __vortexOpenFreeDownloadPage(sender,urlString,label){
+  if(typeof urlString!==`string`)return;
+  let parsed;try{parsed=new URL(urlString)}catch{return}
+  if(parsed.protocol!==`https:`||parsed.hostname!==`www.nexusmods.com`)return;
+  const parent=h.BrowserWindow.fromWebContents(sender)||void 0;
+  const winTitle=label?`Nexus Mods - ${label}`:`Nexus Mods - Download`;
+  if(__vortexFreeWin&&!__vortexFreeWin.isDestroyed()){
+    try{__vortexFreeWin.setTitle(winTitle)}catch{}
+    __vortexFreeWin.loadURL(urlString).catch(err=>{try{L(`warn`,`[free-in-app] failed loading download page`,err)}catch{}});
+    if(__vortexFreeWin.isMinimized())__vortexFreeWin.restore();
+    __vortexFreeWin.show();__vortexFreeWin.focus();return
+  }
+  const win=new h.BrowserWindow({width:1180,height:880,minWidth:800,minHeight:600,parent,title:winTitle,autoHideMenuBar:!0,show:!0,backgroundColor:`#16181c`,webPreferences:{nodeIntegration:!1,contextIsolation:!0,sandbox:!0}});
+  __vortexFreeWin=win;
+  try{win.setMenuBarVisibility(!1)}catch{}
+  const wc=win.webContents;
+  try{wc.setUserAgent(wc.getUserAgent().replace(/\sElectron\/\S+/g,``).replace(/\sVortex\/\S+/g,``))}catch{}
+  const deliver=u=>{try{if(!sender.isDestroyed())sender.send(`external-url`,u,void 0,!1)}catch(e){try{L(`error`,`[free-in-app] failed to forward nxm link`,e)}catch{}}};
+  wc.on(`will-navigate`,(ev,navUrl)=>{if(/^nxm:/i.test(navUrl)){ev.preventDefault();deliver(navUrl)}});
+  wc.on(`will-redirect`,(ev,navUrl)=>{if(/^nxm:/i.test(navUrl)){ev.preventDefault();deliver(navUrl)}});
+  wc.setWindowOpenHandler(({url:openUrl})=>{
+    if(/^nxm:/i.test(openUrl)){deliver(openUrl);return{action:`deny`}}
+    if(/^https:\/\/([a-z0-9-]+\.)*nexusmods\.com(\/|$)/i.test(openUrl)){win.loadURL(openUrl).catch(()=>{});return{action:`deny`}}
+    return{action:`deny`}
+  });
+  win.on(`closed`,()=>{if(__vortexFreeWin===win)__vortexFreeWin=null});
+  win.loadURL(urlString).catch(err=>{try{L(`warn`,`[free-in-app] failed loading download page`,err)}catch{}})
+}

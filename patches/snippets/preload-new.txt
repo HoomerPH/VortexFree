@@ -1,0 +1,1 @@
+shell:{openUrl:e=>f.send(`shell:openUrl`,e),openUrlInApp:(e,t)=>f.send(`shell:openUrlInApp`,e,t),openFile:
